@@ -1,18 +1,18 @@
 const ResultadoModel = require("../models/quizModel");
 
-// Número inteiro maior ou igual a zero
+
 function inteiroNaoNegativo(valor) {
     return Number.isInteger(valor) && valor >= 0;
 }
 
-// Número inteiro maior que zero (ids)
+
 function inteiroPositivo(valor) {
     return Number.isInteger(valor) && valor > 0;
 }
 
 const ResultadoController = {
 
-    // POST /resultados
+
     async criar(req, res) {
         try {
             const { acertos, erros, fkUsuario } = req.body;
@@ -33,7 +33,7 @@ const ResultadoController = {
             return res.status(201).json({ idResultado, mensagem: "Resultado salvo com sucesso." });
 
         } catch (erro) {
-            // fkUsuario que não existe na tabela Usuario (violação da chave estrangeira)
+
             if (erro.code === "ER_NO_REFERENCED_ROW_2") {
                 return res.status(400).json({ erro: "Usuário não encontrado." });
             }
@@ -43,7 +43,7 @@ const ResultadoController = {
         }
     },
 
-    // GET /resultados
+
     async listar(req, res) {
         try {
             const resultados = await ResultadoModel.listarTodos();
@@ -54,7 +54,7 @@ const ResultadoController = {
         }
     },
 
-    // GET /resultados/:id
+
     async buscarPorId(req, res) {
         try {
             const id = Number(req.params.id);

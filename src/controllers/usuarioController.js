@@ -52,7 +52,7 @@ function cadastrar(req, res) {
     var senha = req.body.senhaServer;
 
     var codigo = Number(req.body.codigoServer);
-    // var fkEmpresa = req.body.idEmpresaVincularServer;
+
 
 
     if (nome == undefined) {
