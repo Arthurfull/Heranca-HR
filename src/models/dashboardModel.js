@@ -1,6 +1,6 @@
 var database = require("../database/config");
 
-// Busca todas as tentativas do quiz de um usuário, da mais antiga para a mais nova
+
 function buscarResultadosPorUsuario(idUsuario) {
 
   var instrucaoSql = `

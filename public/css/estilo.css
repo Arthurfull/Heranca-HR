@@ -851,6 +851,21 @@ body.album {
   gap: 28px;
 }
 
+.trio .foto-atelie-1 img{
+  height: 100%;
+  width: 100%;
+}
+
+.trio .foto-atelie-2 img{
+  height: 100%;
+  width: 100%;
+}
+
+.trio .foto-atelie-3 img{
+  height: 100%;
+  width: 100%;
+}
+
 .memoria {
   display: flex;
   flex-direction: column;

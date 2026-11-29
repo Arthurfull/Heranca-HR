@@ -70,8 +70,7 @@
     </div>
 
 <script>
-    // Meta: percentual de acertos que você quer atingir em uma tentativa.
-    // Para usar um número fixo, troque o cálculo de "meta" em montarDashboard().
+
     var META_PERCENTUAL = 80;
 
     b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
@@ -125,8 +124,7 @@
         var meta = Math.ceil(questoesMelhor * META_PERCENTUAL / 100);
         var ultima = resultados[resultados.length - 1];
 
-        // KPI 1 - aproveitamento da última tentativa, com as variáveis do quiz.html
-        // (guardadas na sessão). Se não houver, usa a última tentativa do banco.
+
         var certas = sessionStorage.CERTAS != undefined ? Number(sessionStorage.CERTAS) : Number(ultima.acertos);
         var erradas = sessionStorage.ERRADAS != undefined ? Number(sessionStorage.ERRADAS) : Number(ultima.erros);
         var quantidadeDeQuestoes = sessionStorage.QTD_QUESTOES != undefined ? Number(sessionStorage.QTD_QUESTOES) : certas + erradas;
@@ -136,7 +134,7 @@
         barraAproveitamento.style.width = porcentagemUltima + "%";
         detalheAproveitamento.innerHTML = `${certas} acertos e ${erradas} erros em ${quantidadeDeQuestoes} questões`;
 
-        // KPI 2 - meta
+
         var progresso = meta > 0 ? Math.min(100, Math.round(melhor.acertos / meta * 100)) : 0;
         subMeta.innerHTML = `melhor tentativa · meta de ${META_PERCENTUAL}% das questões`;
         kpiMeta.innerHTML = `${melhor.acertos} / ${meta}`;
@@ -163,7 +161,7 @@
     }
 
     function plotarRosca(totalAcertos, totalErros, aproveitamento) {
-        // escreve a porcentagem no centro da rosca
+
         var textoCentro = {
             id: "textoCentro",
             afterDraw: function (chart) {
